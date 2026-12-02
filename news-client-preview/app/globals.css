@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --color-primary: #891A1A;
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; }
+html, body { max-width: 100%; overflow-x: clip; }
+.font-serif { font-family: 'Playfair Display', serif; }
+.on-dark { background: linear-gradient(135deg, #071F1B 0%, #0E3128 50%, #071F1B 100%); }
+
+.media-logo-marquee {
+  width: calc(100% - 4.5rem);
+  margin-inline: 2.25rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.media-logo-track {
+  display: flex;
+  width: max-content;
+  animation: media-logo-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.media-logo-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(1.5rem, 2.7vw, 2.75rem);
+  padding-right: clamp(1.5rem, 2.7vw, 2.75rem);
+}
+
+.media-logo-item {
+  display: flex;
+  width: clamp(6.5rem, 8.5vw, 7.5rem);
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes media-logo-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .media-logo-marquee { width: calc(100% - 3.5rem); margin-inline: 1.75rem; }
+  .media-logo-track { animation-duration: 18s; }
+  .media-logo-group { gap: 2rem; padding-right: 2rem; }
+  .media-logo-item { width: 7rem; height: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-logo-track { animation-play-state: paused; }
+}

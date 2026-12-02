@@ -1,0 +1,41 @@
+{
+  "categories": [
+    {
+      "id": "flowers-seasons",
+      "name": "Flowers & Seasons",
+      "icon": "🌸",
+      "color": "#E7F3EE",
+      "items": [
+        { "id": "all-flowers-seasons", "name": "All Flowers & Seasons", "type": "toggle", "points": 2, "default": false },
+        { "id": "pair-dragons", "name": "Any Pair of Dragons", "type": "toggle", "points": 4, "default": false },
+        { "id": "pair-owner-winds", "name": "Any Pair of Owner Winds", "type": "toggle", "points": 4, "default": false },
+        { "id": "pair-wind-round", "name": "Pair of Wind of the Round", "type": "toggle", "points": 8, "default": false }
+      ]
+    },
+    {
+      "id": "kongs",
+      "name": "Kongs",
+      "icon": "🀫",
+      "color": "#FEF3E7",
+      "items": [
+        { "id": "exposed-minor-kong", "name": "Exposed Minor Tiles (2-8)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 8, "default": 0 },
+        { "id": "concealed-minor-kong", "name": "Concealed Minor Tiles (2-8)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 16, "default": 0 },
+        { "id": "exposed-major-kong", "name": "Exposed Major Tiles (1,9,Honours)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 16, "default": 0 },
+        { "id": "concealed-major-kong", "name": "Concealed Major Tiles (Honours)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 32, "default": 0 }
+      ]
+    },
+    {
+      "id": "pungs",
+      "name": "Pungs",
+      "icon": "🀄",
+      "color": "#F0FDF4",
+      "items": [
+        { "id": "exposed-minor-pung", "name": "Exposed Minor Tiles (2-8)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 2, "default": 0 },
+        { "id": "concealed-minor-pung", "name": "Concealed Minor Tiles (2-8)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 4, "default": 0 },
+        { "id": "exposed-major-pung", "name": "Exposed Major Tiles (1,9,Honours)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 4, "default": 0 },
+        { "id": "concealed-major-pung", "name": "Concealed Major Tiles (Honours)", "type": "stepper", "min": 0, "max": 4, "pointsPerUnit": 8, "default": 0 }
+      ]
+    }
+  ],
+  "basePoints": 20
+}

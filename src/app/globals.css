@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  /* Brand palette (hex utilities: text-navy, bg-gold, etc.) */
+  --color-navy: #071F1B;
+  --color-navy-2: #0E3128;
+  --color-gold: #D4AF6A;
+  --color-champagne: #E6CFA0;
+  --color-burgundy: #891A1A;
+  --color-burgundy-hover: #6E1515;
+  --color-ivory: #F8F5EF;
+  --color-ink: #071F1B;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Light Background #F8F5EF */
+  --background: 43 33% 95%;
+  /* Primary Dark emerald #071F1B */
+  --foreground: 168 63% 7%;
+
+  /* Card #FFFDF9 */
+  --card: 43 60% 99%;
+  --card-foreground: 168 63% 7%;
+  /* Borders & Dividers (warm gold) #D9C3A0 */
+  --card-border: 37 43% 74%;
+
+  --popover: 43 60% 99%;
+  --popover-foreground: 168 63% 7%;
+  --popover-border: 37 43% 74%;
+
+  /* CTA Red #891A1A */
+  --primary: 0 68% 32%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Gold Accent #D4AF6A */
+  --secondary: 39 55% 62%;
+  --secondary-foreground: 168 63% 7%;
+
+  --muted: 43 30% 92%;
+  --muted-foreground: 168 14% 32%;
+
+  /* Soft gold tint */
+  --accent: 40 42% 90%;
+  --accent-foreground: 168 63% 7%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Borders & Dividers (warm gold) #D9C3A0 */
+  --border: 37 43% 74%;
+  --input: 37 43% 74%;
+  --ring: 0 68% 32%;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 43 33% 95%;
+  --foreground: 168 63% 7%;
+
+  --card: 43 60% 99%;
+  --card-foreground: 168 63% 7%;
+  --card-border: 37 43% 74%;
+
+  --popover: 43 60% 99%;
+  --popover-foreground: 168 63% 7%;
+  --popover-border: 37 43% 74%;
+
+  --primary: 0 68% 32%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 39 55% 62%;
+  --secondary-foreground: 168 63% 7%;
+
+  --muted: 43 30% 92%;
+  --muted-foreground: 168 14% 32%;
+
+  --accent: 40 42% 90%;
+  --accent-foreground: 168 63% 7%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 37 43% 74%;
+  --input: 37 43% 74%;
+  --ring: 0 68% 32%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/*
+  Dark emerald section system.
+  Add `on-dark` to any section/element to apply the deep emerald gradient and
+  remap the common Tailwind text/card/border utilities for readable contrast.
+  Descendant selectors (specificity 0,2,0) beat the base utilities (0,1,0),
+  so no !important is required.
+*/
+.on-dark {
+  background: linear-gradient(135deg, #071F1B 0%, #0E3128 50%, #071F1B 100%);
+  color: #F8F5EF;
+}
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4,
+.on-dark h5,
+.on-dark h6 {
+  color: #E6CFA0;
+}
+.on-dark .text-foreground { color: #F8F5EF; }
+.on-dark .text-foreground\/90 { color: rgba(248, 245, 239, 0.9); }
+.on-dark .text-foreground\/80 { color: rgba(248, 245, 239, 0.84); }
+.on-dark .text-foreground\/70 { color: rgba(248, 245, 239, 0.76); }
+.on-dark .text-foreground\/60 { color: rgba(248, 245, 239, 0.66); }
+.on-dark .text-foreground\/50 { color: rgba(248, 245, 239, 0.56); }
+.on-dark .text-muted-foreground { color: rgba(248, 245, 239, 0.72); }
+.on-dark .text-muted-foreground\/60 { color: rgba(248, 245, 239, 0.6); }
+.on-dark .text-muted-foreground\/40 { color: rgba(248, 245, 239, 0.45); }
+.on-dark .text-foreground\/75 { color: rgba(248, 245, 239, 0.80); }
+.on-dark .text-foreground\/65 { color: rgba(248, 245, 239, 0.70); }
+.on-dark .text-foreground\/45 { color: rgba(248, 245, 239, 0.50); }
+.on-dark .text-foreground\/40 { color: rgba(248, 245, 239, 0.45); }
+.on-dark .text-primary { color: #E6CFA0; }
+.on-dark .text-secondary { color: #D4AF6A; }
+.on-dark .border-border { border-color: rgba(212, 175, 106, 0.28); }
+.on-dark .border-border\/50 { border-color: rgba(212, 175, 106, 0.22); }
+/* Cards inside dark sections become a lighter emerald with gold accents */
+.on-dark .bg-white { background-color: #103A2F; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55); }
+.on-dark .bg-card { background-color: #103A2F; }
+.on-dark .bg-muted\/30 { background-color: rgba(255, 255, 255, 0.04); }
+.on-dark .bg-muted\/40 { background-color: rgba(255, 255, 255, 0.05); }
+
+/* Subtle gold glow for decorative gold accents inside dark sections */
+.on-dark .text-secondary,
+.on-dark h1, .on-dark h2, .on-dark h3 {
+  text-shadow: 0 0 18px rgba(212, 175, 106, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+#root {
+  overflow-x: clip;
+  max-width: 100%;
+}
